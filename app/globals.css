@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 1;
+}
+
+/* Custom styled checkbox (fallback for non-Tailwind consumers) */
+.custom-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  background: #ffffff;
+  vertical-align: middle;
+  position: relative;
+  border-radius: 4px;
+}
+.custom-checkbox:checked {
+  background: #2563eb; /* indigo-600 */
+  border-color: #2563eb;
+}
+.custom-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 0;
+  transform: rotate(45deg);
+}
+
